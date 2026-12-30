@@ -305,6 +305,9 @@ button{font-family:inherit}
 .p-price .ask{font-size:19px;font-weight:800;color:var(--amber-ink);line-height:1.2}
 .p-ship{margin:0;font-size:12.5px;font-weight:600;color:var(--muted)}
 .p-desc{margin:2px 0 0;font-size:14px;line-height:1.6;color:var(--ink-2);word-break:keep-all}
+.p-thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:4px 0 0}
+.p-thumb{display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#dfdacd;padding:0;cursor:zoom-in}
+.p-thumb img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .p-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:10px}
 
 /* ---------- steps (weight order) ---------- */
@@ -940,19 +943,40 @@ var SHIP_DEFAULT = "부가세 포함 · 배송비 착불 30,000원";
 var DEFAULT_PRODUCTS = [
   { id:"p-017", name:"얀마017 · 코벨코017 양문형", maker:"얀마, 코벨코", weight:"163", price:1430000, ship:SHIP_DEFAULT,
     desc:"양쪽 문이 열리는 양문형 구조로 내부 정비와 점검이 편리합니다. 얀마017·코벨코017급에 맞습니다.",
-    badge:"양문형", status:"sale", img:"assets/p-017.jpg", imgCap:"실제 장착 사진 · 양문형", store:true },
+    badge:"양문형", status:"sale", img:"assets/p-017.jpg", imgCap:"실제 장착 사진 · 양문형", store:true,
+    moreImgs:[
+      { img:"assets/g-open.jpg", caption:"얀마017 양문형 — 좌측 문 열림" },
+      { img:"assets/g-inside.jpg", caption:"얀마017 양문형 — 우측 문 열림" },
+      { img:"assets/w-017-closed.jpg", caption:"얀마017 양문형 — 문 닫은 정면" }
+    ] },
   { id:"p-020", name:"얀마020·023 / 코벨코020·023", maker:"얀마, 코벨코", weight:"185", price:1540000, ship:SHIP_DEFAULT,
     desc:"탈부착이 편리한 보조 웨이트입니다. 얀마020·023, 코벨코020·023급에 맞습니다.",
-    badge:"탈부착 편리", status:"sale", img:"assets/p-020.jpg", imgCap:"실제 장착 사진 · 얀마 20급", store:true },
+    badge:"탈부착 편리", status:"sale", img:"assets/p-020.jpg", imgCap:"실제 장착 사진 · 얀마 20급", store:true,
+    moreImgs:[
+      { img:"assets/w-020-f.jpg", caption:"얀마020·023 — 정면 장착" },
+      { img:"assets/g-field.jpg", caption:"얀마020·023 — 우측면 장착" }
+    ] },
   { id:"p-kb028", name:"코벨코 028·030·035", maker:"코벨코", weight:"200", price:1540000, ship:SHIP_DEFAULT,
     desc:"코벨코 028·030·035급에 맞는 보조 웨이트입니다.",
-    badge:"", status:"sale", img:"assets/p-kobelco.jpg", imgCap:"실제 제품 사진 · 웨이트 마감", store:true },
+    badge:"", status:"sale", img:"assets/p-kobelco.jpg", imgCap:"실제 장착 사진 · 코벨코", store:true,
+    moreImgs:[
+      { img:"assets/w-kob-f.jpg", caption:"코벨코 028·030·035 — 정면 장착" },
+      { img:"assets/w-kob-l.jpg", caption:"코벨코 028·030·035 — 좌측면 장착" }
+    ] },
   { id:"p-035-6a", name:"얀마035-6A (구형)", maker:"얀마", weight:"229", price:1650000, ship:SHIP_DEFAULT,
     desc:"얀마 35급 구형(035-6A) 모델용 보조 웨이트입니다.",
-    badge:"", status:"sale", img:"assets/p-035-6a.jpg", imgCap:"실제 장착 사진 · 얀마 35급", store:true },
+    badge:"", status:"sale", img:"assets/p-035-6a.jpg", imgCap:"실제 장착 사진 · 얀마 35급", store:true,
+    moreImgs:[
+      { img:"assets/w-035-6a-f.jpg", caption:"얀마035-6A — 정면 장착" },
+      { img:"assets/w-035-6a-l.jpg", caption:"얀마035-6A — 좌측면 장착" }
+    ] },
   { id:"p-035-7", name:"얀마035-7 (신형)", maker:"얀마", weight:"259", price:1870000, ship:SHIP_DEFAULT,
     desc:"얀마 35급 신형(035-7) 모델용 보조 웨이트입니다. 탈부착이 편리합니다.",
-    badge:"탈부착 편리", status:"sale", img:"assets/p-035-7.jpg", imgCap:"실제 장착 사진 · 얀마 35급", store:true }
+    badge:"탈부착 편리", status:"sale", img:"assets/p-035-7.jpg", imgCap:"실제 장착 사진 · 얀마 35급", store:true,
+    moreImgs:[
+      { img:"assets/g-close.jpg", caption:"얀마035-7 — 좌측면 장착" },
+      { img:"assets/w-035-7-r.jpg", caption:"얀마035-7 — 우측면 장착" }
+    ] }
 ];
 
 var DEFAULT_SERVICES = [
@@ -1220,6 +1244,15 @@ function productCard(p){
 
   if(p.ship) body.appendChild(h('p', { class:'p-ship' }, p.ship));
   if(p.desc) body.appendChild(h('p', { class:'p-desc' }, p.desc));
+  if(Array.isArray(p.moreImgs) && p.moreImgs.length){
+    var thumbs = h('div', { class:'p-thumbs' });
+    p.moreImgs.forEach(function(mi){
+      var b = h('button', { type:'button', class:'p-thumb', 'aria-label':mi.caption || p.name, onClick:function(){ openLightbox({ img:mi.img, caption:mi.caption || p.name }); } });
+      b.appendChild(h('img', { src:mi.img, alt:mi.caption || p.name, loading:'lazy' }));
+      thumbs.appendChild(b);
+    });
+    body.appendChild(thumbs);
+  }
 
   var actions = h('div', { class:'p-actions' });
   actions.appendChild(h('a', { class:'btn dark sm', href:telHref(), 'aria-label':(p.name || '제품') + ' 전화 문의' }, '전화 문의'));
