@@ -1041,6 +1041,10 @@ var DEFAULT_GALLERY = [
   { id:"g-gen-demo-factory", img:"assets/g-demo-factory.jpg", caption:"[대표 이미지] 공장 내부 기계화 철거 — 철골·설비 해체 정리" },
   { id:"g-gen-shear-beam", img:"assets/g-shear-beam.jpg", caption:"[대표 이미지] 빔가위 작업 — 유압 철골 커터 H빔 절단" },
   { id:"g-gen-shear-site", img:"assets/g-shear-site.jpg", caption:"[대표 이미지] 빔가위 작업 — 대형 철골 창고 상부 철거" },
+  { id:"g-gen-crush", img:"assets/g-work-crush.jpg", caption:"[대표 이미지] 크락샤 작업 — 콘크리트 벽체·철근 파쇄" },
+  { id:"g-gen-grapple", img:"assets/g-work-grapple.jpg", caption:"[대표 이미지] 그라플 작업 — 철거 폐기물·목재 트럭 상차" },
+  { id:"g-gen-tree", img:"assets/g-work-tree.jpg", caption:"[대표 이미지] 조경공사 — 소나무 굴취·나무 심기(이식)" },
+  { id:"g-gen-mow", img:"assets/g-work-mow.jpg", caption:"[대표 이미지] 예초 작업 — 미니굴착기 경사지·마당 풀 정리" },
   { id:"g-gen-in", img:"assets/g-demolish-in.jpg", caption:"[대표 이미지] 실내 철거 — 콘크리트 바닥 파쇄" },
   { id:"g-gen-land", img:"assets/sv-landscape.jpg", caption:"[대표 이미지] 조경공사 — 나무 심기·나무 캐기, 평탄화" },
   { id:"g-gen-reno-in", img:"assets/g-renovation-in.jpg", caption:"[대표 이미지] 전면 리모델링 — 실내 전체 새로 시공" },
@@ -1206,7 +1210,7 @@ function productCard(p){
 
   var media = h('div', { class:'p-media' });
   if(p.img){
-    media.appendChild(h('img', { src:p.img, alt:(p.name || '미니굴착기 보조 웨이트') + ' 실제 사진', loading:'lazy' }));
+    media.appendChild(h('img', { src:p.img, alt:(p.name || '미니굴착기 보조 웨이트') + ' 실제 사진', loading:'eager' }));
   } else {
     media.appendChild(h('div', { class:'p-noimg' }, '사진 준비 중'));
   }
@@ -1248,7 +1252,7 @@ function productCard(p){
     var thumbs = h('div', { class:'p-thumbs' });
     p.moreImgs.forEach(function(mi){
       var b = h('button', { type:'button', class:'p-thumb', 'aria-label':mi.caption || p.name, onClick:function(){ openLightbox({ img:mi.img, caption:mi.caption || p.name }); } });
-      b.appendChild(h('img', { src:mi.img, alt:mi.caption || p.name, loading:'lazy' }));
+      b.appendChild(h('img', { src:mi.img, alt:mi.caption || p.name, loading:'eager' }));
       thumbs.appendChild(b);
     });
     body.appendChild(thumbs);
@@ -1327,7 +1331,7 @@ function galleryCap(caption){
 function galleryItem(g){
   var fig = h('figure', { class:'g-item' });
   if(g.img){
-    var img = h('img', { src:g.img, alt:g.caption || '미니굴착기백화점 작업 사진', loading:'lazy' });
+    var img = h('img', { src:g.img, alt:g.caption || '미니굴착기백화점 작업 사진', loading:'eager' });
     img.addEventListener('click', function(){ openLightbox(g); });
     fig.appendChild(img);
   } else {
@@ -1356,7 +1360,7 @@ function serviceCard(s, i){
   var card = h('article', { class:'sv' + (isFeature ? ' sv-feature' : '') });
   if(s.img || s.imgCap){
     var media = h('div', { class:'sv-media' });
-    if(s.img) media.appendChild(h('img', { src:s.img, alt:(s.title || '미니굴착기 작업') + ' 사진' + (s.imgCap ? ' (' + s.imgCap + ')' : ''), loading:'lazy' }));
+    if(s.img) media.appendChild(h('img', { src:s.img, alt:(s.title || '미니굴착기 작업') + ' 사진' + (s.imgCap ? ' (' + s.imgCap + ')' : ''), loading:'eager' }));
     if(s.imgCap) media.appendChild(h('span', { class:'sv-imgnote' }, s.imgCap));
     card.appendChild(media);
   }
