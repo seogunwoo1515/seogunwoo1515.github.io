@@ -38,7 +38,7 @@
     "addressRegion": "충청남도",
     "addressCountry": "KR"
   },
-  "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "opens": "09:00", "closes": "17:00" },
+  "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "08:00", "closes": "17:00" },
   "areaServed": ["충청남도 홍성군", "충청남도 예산군", "충청남도 천안시", "충청남도 아산시", "충청남도 당진시", "충청남도 서산시", "충청남도 보령시", "충청남도 공주시", "충청남도 논산시"],
   "makesOffer": [
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "실내·외 건물 철거·공장기계화 철거·건물 완파 (현장 답사 후 견적, 철거 허가·신고, 폐기물 처리, 대형 철거 중장비 보유, 삼성반도체 현장 철거 팀장 경력 5년 이상)" } },
@@ -811,7 +811,7 @@ body.admin .admin-ctl{display:flex}
             <dt>사업자등록번호</dt><dd id="bizNo">743-20-02613</dd>
             <dt>개업</dt><dd id="bizOpened">2025-05-12</dd>
             <dt>주소</dt><dd id="bizAddr">충남 홍성군 홍북읍 도청대로96번길 155-13, 205호(미소빌)</dd>
-            <dt>영업시간</dt><dd id="bizHours">09:00 - 17:00</dd>
+            <dt>영업시간</dt><dd id="bizHours">연중무휴 · 08:00 - 17:00</dd>
             <dt>전화</dt><dd><a href="tel:01046990322" data-tel data-tel-text>010-4699-0322</a></dd>
             <dt>이메일</dt><dd id="bizEmail">wnsckd010@naver.com</dd>
           </dl>
@@ -851,7 +851,7 @@ body.admin .admin-ctl{display:flex}
       <p class="contact-kicker">미니굴착기 철거·조경·장비 임대 · 웨이트 문의</p>
       <h2>전화 한 통이면 충분합니다</h2>
       <a class="big-tel" href="tel:01046990322" data-tel data-tel-text>010-4699-0322</a>
-      <p class="contact-hours">운영시간 <span id="contactHours">09:00 - 17:00</span></p>
+      <p class="contact-hours">운영시간 <span id="contactHours">연중무휴 · 08:00 - 17:00</span></p>
       <div class="chan">
         <a id="linkStore" href="https://smartstore.naver.com/tjrjsdn010" target="_blank" rel="noopener">네이버 스마트스토어 <span class="arrow">→</span></a>
         <a id="linkBlog" href="https://blog.naver.com/miniexcavatorstore" target="_blank" rel="noopener">네이버 블로그 <span class="arrow">→</span></a>
@@ -914,7 +914,7 @@ var DEFAULT_PROFILE = {
   phone:"010-4699-0322",
   email:"wnsckd010@naver.com",
   address:"충남 홍성군 홍북읍 도청대로96번길 155-13, 205호(미소빌)",
-  hours:"09:00 - 17:00",
+  hours:"연중무휴 · 08:00 - 17:00",
   storeUrl:"https://smartstore.naver.com/tjrjsdn010",
   blogUrl:"https://blog.naver.com/miniexcavatorstore",
   conworkUrl:"https://www.conwork.co.kr/member/378",
@@ -1708,7 +1708,7 @@ function buildAdminPanel(){
     { key:'phone', label:'전화번호', type:'tel', value:p.phone, required:true },
     { key:'email', label:'이메일', type:'email', value:p.email },
     { key:'address', label:'주소', value:p.address },
-    { key:'hours', label:'영업시간', value:p.hours, placeholder:'예: 09:00 - 17:00' },
+    { key:'hours', label:'영업시간', value:p.hours, placeholder:'예: 연중무휴 · 08:00 - 17:00' },
     { key:'designNote', label:'디자인등록 문구', type:'textarea', rows:2, value:p.designNote },
     { key:'areas', label:'출장 가능 지역 (쉼표로 구분)', value:p.areas },
     { key:'attachments', label:'보유 어태치먼트 (한 줄에 하나: 이름: 설명)', type:'textarea', rows:4, value:p.attachments, help:'예: 빔가위: 철근·철골 절단' },
