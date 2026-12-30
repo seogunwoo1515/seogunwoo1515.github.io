@@ -265,11 +265,10 @@ button{font-family:inherit}
 @media(min-width:720px){.est-cta{flex-direction:row;align-items:center;justify-content:space-between}.est-cta .txt{flex:1}.est-cta .btn{width:auto;flex:none}}
 
 /* ---------- gallery ---------- */
-.gal{columns:2;column-gap:10px}
-@media(min-width:760px){.gal{columns:4;column-gap:14px}}
-.g-item{position:relative;margin:0 0 10px;break-inside:avoid;border-radius:12px;overflow:hidden;background:#dfdacd;border:1px solid var(--line)}
-@media(min-width:760px){.g-item{margin-bottom:14px}}
-.g-item img{display:block;width:100%;height:auto;cursor:zoom-in}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:760px){.gal{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
+.g-item{position:relative;margin:0;border-radius:12px;overflow:hidden;background:#dfdacd;border:1px solid var(--line)}
+.g-item img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;cursor:zoom-in}
 .g-cap{position:absolute;left:0;right:0;bottom:0;margin:0;padding:22px 9px 8px;font-size:12px;line-height:1.4;font-weight:600;color:#fff;background:linear-gradient(0deg,rgba(9,13,16,.86),rgba(9,13,16,0));pointer-events:none}
 .g-tag{display:inline-block;margin-right:4px;background:var(--amber);color:var(--ink);font-size:10.5px;font-weight:800;border-radius:4px;padding:1px 5px;vertical-align:1px}
 .g-noimg{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;font-size:12px;color:#6f7a80}
@@ -692,10 +691,17 @@ body.admin .admin-ctl{display:flex}
         <figure class="g-item"><img src="assets/sv-renovation.jpg" alt="건물 외부 전면 리모델링 공사 예시 (대표 이미지)" loading="lazy"><figcaption class="g-cap"><span class="g-tag">대표 이미지</span>전면 리모델링 — 건물 뼈대만 남기고 실내·외 싹 바꾸기</figcaption></figure>
         <figure class="g-item"><img src="assets/sv-drain.jpg" alt="배수로·관로 터파기 작업 예시 (대표 이미지)" loading="lazy"><figcaption class="g-cap"><span class="g-tag">대표 이미지</span>배수로·관로 터파기 — 상하수도·배관 작업</figcaption></figure>
         <figure class="g-item"><img src="assets/sv-foundation.jpg" alt="건물 신축 터파기 작업 예시 (대표 이미지)" loading="lazy"><figcaption class="g-cap"><span class="g-tag">대표 이미지</span>건물 신축 터파기·증축 기초</figcaption></figure>
-        <figure class="g-item"><img src="assets/g-open.jpg" alt="양문형 미니굴착기 보조 웨이트 옆문을 연 모습" loading="lazy"><figcaption class="g-cap">양문형 웨이트 — 옆문을 열면 내부 정비·점검이 편합니다</figcaption></figure>
-        <figure class="g-item"><img src="assets/g-inside.jpg" alt="웨이트를 연 상태의 내부 도장 마감 모습" loading="lazy"><figcaption class="g-cap">웨이트를 연 모습 — 안쪽까지 깔끔하게 도장 마감</figcaption></figure>
-        <figure class="g-item"><img src="assets/g-field.jpg" alt="현장에 장착된 미니굴착기 보조 웨이트" loading="lazy"><figcaption class="g-cap">현장에 장착된 보조 웨이트 모습</figcaption></figure>
-        <figure class="g-item"><img src="assets/g-close.jpg" alt="보조 웨이트 장착부 마감 클로즈업" loading="lazy"><figcaption class="g-cap">장착부 마감 클로즈업</figcaption></figure>
+        <figure class="g-item"><img src="assets/g-open.jpg" alt="얀마017 양문형 보조 웨이트 좌측 문 연 모습" loading="lazy"><figcaption class="g-cap">얀마017 양문형 — 좌측 문을 열어 내부 정비·점검</figcaption></figure>
+        <figure class="g-item"><img src="assets/g-inside.jpg" alt="얀마017 양문형 보조 웨이트 우측 문 연 모습" loading="lazy"><figcaption class="g-cap">얀마017 양문형 — 우측 문을 연 모습</figcaption></figure>
+        <figure class="g-item"><img src="assets/w-017-closed.jpg" alt="얀마017 양문형 보조 웨이트 닫힌 정면" loading="lazy"><figcaption class="g-cap">얀마017 양문형 — 문 닫은 정면</figcaption></figure>
+        <figure class="g-item"><img src="assets/w-020-f.jpg" alt="얀마020·023 보조 웨이트 정면 장착" loading="lazy"><figcaption class="g-cap">얀마020·023 — 정면 장착 모습</figcaption></figure>
+        <figure class="g-item"><img src="assets/g-field.jpg" alt="얀마020·023 보조 웨이트 우측면 장착" loading="lazy"><figcaption class="g-cap">얀마020·023 — 우측면 장착 모습</figcaption></figure>
+        <figure class="g-item"><img src="assets/w-kob-f.jpg" alt="코벨코 028·030·035 보조 웨이트 정면 장착" loading="lazy"><figcaption class="g-cap">코벨코 028·030·035 — 정면 장착 모습</figcaption></figure>
+        <figure class="g-item"><img src="assets/w-kob-l.jpg" alt="코벨코 028·030·035 보조 웨이트 좌측면 장착" loading="lazy"><figcaption class="g-cap">코벨코 028·030·035 — 좌측면 장착 모습</figcaption></figure>
+        <figure class="g-item"><img src="assets/w-035-6a-f.jpg" alt="얀마035-6A 보조 웨이트 정면 장착" loading="lazy"><figcaption class="g-cap">얀마035-6A — 정면 장착 모습</figcaption></figure>
+        <figure class="g-item"><img src="assets/w-035-6a-l.jpg" alt="얀마035-6A 보조 웨이트 좌측면 장착" loading="lazy"><figcaption class="g-cap">얀마035-6A — 좌측면 장착 모습</figcaption></figure>
+        <figure class="g-item"><img src="assets/g-close.jpg" alt="얀마035-7 보조 웨이트 좌측면 장착" loading="lazy"><figcaption class="g-cap">얀마035-7 — 좌측면 장착 모습</figcaption></figure>
+        <figure class="g-item"><img src="assets/w-035-7-r.jpg" alt="얀마035-7 보조 웨이트 우측면 장착" loading="lazy"><figcaption class="g-cap">얀마035-7 — 우측면 장착 모습</figcaption></figure>
         <figure class="g-item"><img src="assets/g-crush.jpg" alt="크락샤 파쇄 집게를 장착한 미니굴착기 작업 모습" loading="lazy"><figcaption class="g-cap">크락샤(파쇄 집게)를 장착한 작업 모습</figcaption></figure>
         <figure class="g-item"><img src="assets/g-grapple.jpg" alt="그라플로 통나무를 옮기는 미니굴착기 작업 모습" loading="lazy"><figcaption class="g-cap">그라플로 통나무를 옮기는 작업 모습</figcaption></figure>
         <figure class="g-item"><img src="assets/g-dig.jpg" alt="미니굴착기 터파기 작업 모습" loading="lazy"><figcaption class="g-cap">미니굴착기 터파기 작업 모습</figcaption></figure>
@@ -1001,10 +1007,17 @@ var DEFAULT_GALLERY = [
   { id:"g-gen-reno-out", img:"assets/sv-renovation.jpg", caption:"[대표 이미지] 전면 리모델링 — 건물 뼈대만 남기고 실내·외 싹 바꾸기" },
   { id:"g-gen-drain", img:"assets/sv-drain.jpg", caption:"[대표 이미지] 배수로·관로 터파기 — 상하수도·배관 작업" },
   { id:"g-gen-found", img:"assets/sv-foundation.jpg", caption:"[대표 이미지] 건물 신축 터파기·증축 기초" },
-  { id:"g-open", img:"assets/g-open.jpg", caption:"양문형 웨이트 — 옆문을 열면 내부 정비·점검이 편합니다" },
-  { id:"g-inside", img:"assets/g-inside.jpg", caption:"웨이트를 연 모습 — 안쪽까지 깔끔하게 도장 마감" },
-  { id:"g-field", img:"assets/g-field.jpg", caption:"현장에 장착된 보조 웨이트 모습" },
-  { id:"g-close", img:"assets/g-close.jpg", caption:"장착부 마감 클로즈업" },
+  { id:"g-open", img:"assets/g-open.jpg", caption:"얀마017 양문형 — 좌측 문을 열어 내부 정비·점검" },
+  { id:"g-inside", img:"assets/g-inside.jpg", caption:"얀마017 양문형 — 우측 문을 연 모습" },
+  { id:"w-017-closed", img:"assets/w-017-closed.jpg", caption:"얀마017 양문형 — 문 닫은 정면" },
+  { id:"w-020-f", img:"assets/w-020-f.jpg", caption:"얀마020·023 — 정면 장착 모습" },
+  { id:"g-field", img:"assets/g-field.jpg", caption:"얀마020·023 — 우측면 장착 모습" },
+  { id:"w-kob-f", img:"assets/w-kob-f.jpg", caption:"코벨코 028·030·035 — 정면 장착 모습" },
+  { id:"w-kob-l", img:"assets/w-kob-l.jpg", caption:"코벨코 028·030·035 — 좌측면 장착 모습" },
+  { id:"w-035-6a-f", img:"assets/w-035-6a-f.jpg", caption:"얀마035-6A — 정면 장착 모습" },
+  { id:"w-035-6a-l", img:"assets/w-035-6a-l.jpg", caption:"얀마035-6A — 좌측면 장착 모습" },
+  { id:"g-close", img:"assets/g-close.jpg", caption:"얀마035-7 — 좌측면 장착 모습" },
+  { id:"w-035-7-r", img:"assets/w-035-7-r.jpg", caption:"얀마035-7 — 우측면 장착 모습" },
   { id:"g-crush", img:"assets/g-crush.jpg", caption:"크락샤(파쇄 집게)를 장착한 작업 모습" },
   { id:"g-grapple", img:"assets/g-grapple.jpg", caption:"그라플로 통나무를 옮기는 작업 모습" },
   { id:"g-dig", img:"assets/g-dig.jpg", caption:"미니굴착기 터파기 작업 모습" },
