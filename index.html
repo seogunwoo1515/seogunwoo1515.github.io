@@ -175,6 +175,9 @@ button{font-family:inherit}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 18px;border-radius:12px;border:2px solid transparent;font-weight:800;font-size:15px;line-height:1.2;text-decoration:none;cursor:pointer;font-family:var(--body);text-align:center}
 .btn:active{transform:translateY(1px)}
 .btn.amber{background:var(--amber);color:var(--ink);border-color:var(--amber)}
+.btn.sms{background:#fff;color:var(--ink);border-color:#fff}
+.btn.kakao{background:#FEE500;color:#191919;border-color:#FEE500}
+.sms-fab{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:70;display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 16px;border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;font-weight:800;font-size:14px;border:2px solid var(--ink);box-shadow:0 10px 22px -8px rgba(0,0,0,.45);white-space:nowrap}
 .btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
 .btn.ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.42)}
 .btn.line{background:#fff;color:var(--ink);border-color:var(--line-2)}
@@ -509,6 +512,8 @@ body.admin .admin-ctl{display:flex}
       <p class="hero-lead">작은 공사도 꼼꼼하게, 정직한 견적과 책임 시공. 실내·외 건물 철거·공장기계화 철거·건물 완파, 조경공사(나무 심기·나무 캐기), 건물 전면 리모델링, 상하수도·배수로, 건물 신축 터파기·증축 기초, 장비 임대까지 충남 전 지역에서 직접 작업합니다. 미니굴착기부터 대형 철거 중장비까지 보유해 어떤 철거 작업이든 상담하세요.</p>
       <div class="hero-cta">
         <a class="btn amber" href="tel:01046990322" data-tel>작업·견적 전화 문의 <span data-tel-text>010-4699-0322</span></a>
+        <a class="btn sms" href="sms:01046990322?body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EB%AF%B8%EB%8B%88%EA%B5%B4%EC%B0%A9%EA%B8%B0%20%EC%B2%A0%EA%B1%B0%C2%B7%EC%9E%91%EC%97%85%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-sms>문자 문의</a>
+        <a class="btn kakao" id="heroKakaoBtn" href="#" target="_blank" rel="noopener" hidden>카톡 문의</a>
         <a class="btn ghost" href="#services">작업 분야 보기</a>
         <a class="btn ghost" href="#weights">웨이트 보기</a>
       </div>
@@ -891,6 +896,7 @@ body.admin .admin-ctl{display:flex}
 </footer>
 
 <a class="call-fab" id="callFab" href="tel:01046990322" data-tel aria-label="작업·견적 전화 상담 010-4699-0322"><span class="cf-lbl">작업·견적</span><span class="cf-num" data-tel-text>010-4699-0322</span></a>
+<a class="sms-fab" id="smsFab" href="sms:01046990322?body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EB%AF%B8%EB%8B%88%EA%B5%B4%EC%B0%A9%EA%B8%B0%20%EC%B2%A0%EA%B1%B0%C2%B7%EC%9E%91%EC%97%85%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-sms aria-label="문자 문의 010-4699-0322">문자 문의</a>
 
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
   <div class="sheet-card">
