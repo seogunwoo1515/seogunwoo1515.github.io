@@ -869,7 +869,6 @@ body.admin .admin-ctl{display:flex}
       <div class="chan">
         <a id="linkStore" href="https://smartstore.naver.com/tjrjsdn010" target="_blank" rel="noopener">네이버 스마트스토어 <span class="arrow">→</span></a>
         <a id="linkBlog" href="https://blog.naver.com/miniexcavatorstore" target="_blank" rel="noopener">네이버 블로그 <span class="arrow">→</span></a>
-        <a id="linkConwork" href="https://www.conwork.co.kr/member/378" target="_blank" rel="noopener">공사장 (공구·사람·장비) <span class="arrow">→</span></a>
         <a id="linkMap" href="https://map.naver.com/p/search/%EB%AF%B8%EB%8B%88%EA%B5%B4%EC%B0%A9%EA%B8%B0%EB%B0%B1%ED%99%94%EC%A0%90" target="_blank" rel="noopener">네이버 지도에서 위치 보기 <span class="arrow">→</span></a>
       </div>
       <div class="contact-info">
@@ -931,7 +930,6 @@ var DEFAULT_PROFILE = {
   hours:"연중무휴 · 08:00 - 17:00",
   storeUrl:"https://smartstore.naver.com/tjrjsdn010",
   blogUrl:"https://blog.naver.com/miniexcavatorstore",
-  conworkUrl:"https://www.conwork.co.kr/member/378",
   mapUrl:"https://map.naver.com/p/search/%EB%AF%B8%EB%8B%88%EA%B5%B4%EC%B0%A9%EA%B8%B0%EB%B0%B1%ED%99%94%EC%A0%90",
   designNote:"특허청 디자인등록 제30-1297864호 — 굴삭기용 밸런스 웨이트 (2025-03-05 등록)",
   areas:"홍성, 내포, 예산, 천안, 아산, 당진, 서산, 보령, 공주, 논산",
@@ -1151,7 +1149,6 @@ function renderProfile(){
 
   $('#linkStore').setAttribute('href', p.storeUrl || '#');
   $('#linkBlog').setAttribute('href', p.blogUrl || '#');
-  $('#linkConwork').setAttribute('href', p.conworkUrl || '#');
   $('#linkMap').setAttribute('href', p.mapUrl || '#');
 
   var tel = telHref();
@@ -1759,7 +1756,6 @@ function buildAdminPanel(){
     { key:'attachments', label:'보유 어태치먼트 (한 줄에 하나: 이름: 설명)', type:'textarea', rows:4, value:p.attachments, help:'예: 빔가위: 철근·철골 절단' },
     { key:'storeUrl', label:'스마트스토어 주소', type:'url', value:p.storeUrl },
     { key:'blogUrl', label:'네이버 블로그 주소', type:'url', value:p.blogUrl },
-    { key:'conworkUrl', label:'공사장 주소', type:'url', value:p.conworkUrl },
     { key:'mapUrl', label:'지도 주소', type:'url', value:p.mapUrl }
   ];
   var built = buildFields(fields, host);
