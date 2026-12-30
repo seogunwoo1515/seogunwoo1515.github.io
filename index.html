@@ -1013,13 +1013,20 @@ var DEFAULT_SERVICES = [
     ] },
   { id:"s-water", title:"상하수도·배관·배수로", feature:false,
     desc:"배수로, 상·하수도 배관, 맨홀 등 미니굴착기가 필요한 터파기와 되메우기 작업을 합니다.",
-    points:[], region:"충남 전 지역", img:"assets/sv-drain.jpg", imgCap:"대표 이미지" },
+    points:[], region:"충남 전 지역", img:"assets/sv-drain.jpg", imgCap:"대표 이미지",
+    moreImgs:[
+      { img:"assets/g-work-pipe.jpg", caption:"[대표 이미지] 배수로·배관 터파기" }
+    ] },
   { id:"s-build", title:"건물 신축 터파기·증축 기초 작업", feature:false,
     desc:"주택·창고 신축 현장의 터파기와 증축 기초 작업, 되메우기, 바닥 정리를 합니다.",
-    points:[], region:"충남 전 지역", img:"assets/sv-foundation.jpg", imgCap:"대표 이미지" },
+    points:[], region:"충남 전 지역", img:"assets/sv-foundation.jpg", imgCap:"대표 이미지",
+    moreImgs:[
+      { img:"assets/g-work-found.jpg", caption:"[대표 이미지] 신축 기초 자갈·바닥 고르기" },
+      { img:"assets/g-dig.jpg", caption:"실제 작업 — 미니굴착기 터파기" }
+    ] },
   { id:"s-grave", title:"묘지 조성·정비", feature:false,
     desc:"묘지 자리 터파기와 조성, 주변 정리와 정비 작업을 진행합니다.",
-    points:[], region:"충남 전 지역", img:"", imgCap:"" },
+    points:[], region:"충남 전 지역", img:"assets/sv-grave.jpg", imgCap:"대표 이미지" },
   { id:"s-rent", title:"미니굴착기 장비 임대", feature:false,
     desc:"미니굴착기 장비 임대. 작업 내용과 현장 조건(진입로 폭, 바닥 상태)을 알려주시면 맞는 장비를 안내합니다.",
     points:[], region:"충남 전 지역", img:"assets/g-fleet.jpg", imgCap:"보유 장비 실제 사진",
