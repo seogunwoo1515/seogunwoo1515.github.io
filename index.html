@@ -986,15 +986,31 @@ var DEFAULT_SERVICES = [
   { id:"s-demolish", title:"실내·외 건물 철거 · 공장기계화 철거 · 건물 완파", feature:true,
     desc:"실내·외 부분 철거부터 공장기계화 철거, 건물 완파까지 어떤 철거 작업이든 가능합니다. 현장 답사 후 정확한 견적을 안내하고, 철거 인허가(신고) 절차부터 직접 시공, 폐기물 처리·현장 정리까지 일사천리로 맡아서 진행합니다.",
     points:["삼성반도체 현장 철거 팀장 경력 5년 이상","현장 답사 후 정확한 견적 안내","철거 인허가·신고 절차 진행","실내·외 부분 철거 · 공장기계화 철거 · 건물 완파 직접 시공 (하청 없음)","미니굴착기부터 대형 철거 중장비까지 보유 · 전 규모 직접 대응","폐기물 처리·현장 정리까지 원스톱","빔가위·크락샤·그라플 보유 · 협소 공간 진입"],
-    region:"충남 전 지역", img:"assets/sv-demolish.jpg", imgCap:"실제 시공 현장" },
+    region:"충남 전 지역", img:"assets/sv-demolish.jpg", imgCap:"실제 시공 현장",
+    moreImgs:[
+      { img:"assets/g-demo-ext.jpg", caption:"[대표 이미지] 건물 완파 철거" },
+      { img:"assets/g-demo-factory.jpg", caption:"[대표 이미지] 공장 내부 기계화 철거" },
+      { img:"assets/g-shear-beam.jpg", caption:"[대표 이미지] 빔가위 H빔 절단" },
+      { img:"assets/g-shear-site.jpg", caption:"[대표 이미지] 빔가위 창고 철거" },
+      { img:"assets/g-work-crush.jpg", caption:"[대표 이미지] 크락샤 콘크리트 파쇄" },
+      { img:"assets/g-work-grapple.jpg", caption:"[대표 이미지] 그라플 폐기물 상차" }
+    ] },
   { id:"s-landscape", title:"조경공사", feature:true,
     desc:"나무 심기(식재)와 나무 캐기(굴취·이식), 마당·땅 정리와 평탄화, 예초기 정비까지 조경공사를 직접 작업합니다. 철거와는 별개 작업이니 조경만 필요하셔도 편하게 문의하세요.",
     points:["나무 심기(식재)","나무 캐기(굴취·이식)","마당·땅 정리 및 평탄화","예초기 정비"],
-    region:"충남 전 지역", img:"assets/sv-landscape.jpg", imgCap:"대표 이미지" },
+    region:"충남 전 지역", img:"assets/sv-landscape.jpg", imgCap:"대표 이미지",
+    moreImgs:[
+      { img:"assets/g-work-tree.jpg", caption:"[대표 이미지] 소나무 굴취·이식" },
+      { img:"assets/g-work-mow.jpg", caption:"[대표 이미지] 미니굴착기 예초기 작업" }
+    ] },
   { id:"s-renovation", title:"건물 실내·외 전면 리모델링", feature:true,
     desc:"건물 뼈대(골조)만 남기고 실내·외를 싹 바꾸는 전면 리모델링입니다. 노후 구조물을 깔끔하게 철거한 뒤 내·외부 공간 전체를 새롭게 시공합니다.",
     points:["골조만 남기고 실내·외 전체를 새로 시공","철거와 전면 리모델링을 한 번에 원스톱","충남 홍성·예산·보령·서산·당진 건물 리모델링 상담"],
-    region:"충남 전 지역", img:"assets/sv-renovation.jpg", imgCap:"대표 이미지" },
+    region:"충남 전 지역", img:"assets/sv-renovation.jpg", imgCap:"대표 이미지",
+    moreImgs:[
+      { img:"assets/g-renovation-in.jpg", caption:"[대표 이미지] 실내 전면 리모델링" },
+      { img:"assets/g-indoor-1.jpg", caption:"실제 현장 — 실내 철거" }
+    ] },
   { id:"s-water", title:"상하수도·배관·배수로", feature:false,
     desc:"배수로, 상·하수도 배관, 맨홀 등 미니굴착기가 필요한 터파기와 되메우기 작업을 합니다.",
     points:[], region:"충남 전 지역", img:"assets/sv-drain.jpg", imgCap:"대표 이미지" },
@@ -1006,7 +1022,11 @@ var DEFAULT_SERVICES = [
     points:[], region:"충남 전 지역", img:"", imgCap:"" },
   { id:"s-rent", title:"미니굴착기 장비 임대", feature:false,
     desc:"미니굴착기 장비 임대. 작업 내용과 현장 조건(진입로 폭, 바닥 상태)을 알려주시면 맞는 장비를 안내합니다.",
-    points:[], region:"충남 전 지역", img:"", imgCap:"" }
+    points:[], region:"충남 전 지역", img:"assets/g-fleet.jpg", imgCap:"보유 장비 실제 사진",
+    moreImgs:[
+      { img:"assets/g-truck.jpg", caption:"5톤 트럭 동시 상차 출동" },
+      { img:"assets/g-crane.jpg", caption:"깊은 흙막이 인양 투입" }
+    ] }
 ];
 
 var DEFAULT_FAQS = [
@@ -1375,6 +1395,15 @@ function serviceCard(s, i){
     var ul = h('ul', { class:'sv-points' });
     s.points.forEach(function(pt){ if(String(pt).trim()) ul.appendChild(h('li', {}, pt)); });
     body.appendChild(ul);
+  }
+  if(Array.isArray(s.moreImgs) && s.moreImgs.length){
+    var st = h('div', { class:'p-thumbs', style:'margin:10px 0 12px;' });
+    s.moreImgs.forEach(function(mi){
+      var b = h('button', { type:'button', class:'p-thumb', 'aria-label':mi.caption || s.title, onClick:function(){ openLightbox({ img:mi.img, caption:mi.caption || s.title }); } });
+      b.appendChild(h('img', { src:mi.img, alt:mi.caption || s.title, loading:'eager' }));
+      st.appendChild(b);
+    });
+    body.appendChild(st);
   }
   if(s.region) body.appendChild(h('span', { class:'sv-region' }, s.region));
   card.appendChild(body);
