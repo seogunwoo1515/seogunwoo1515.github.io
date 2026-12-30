@@ -282,8 +282,9 @@ button{font-family:inherit}
 @media(min-width:620px){.p-grid{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:1000px){.p-grid{grid-template-columns:repeat(3,1fr)}}
 .p-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 rgba(20,24,27,.04),0 14px 28px -22px rgba(20,24,27,.45)}
-.p-media{position:relative;aspect-ratio:4/3;background:#e6e1d4;overflow:hidden}
-.p-media img{display:block;width:100%;height:100%;object-fit:cover}
+.p-media{position:relative;aspect-ratio:4/3;background:#fff;overflow:hidden}
+.p-media img{display:block;width:100%;height:100%;object-fit:contain}
+.p-media .p-cap{display:none}
 .p-card.is-out .p-media img{filter:grayscale(.55);opacity:.82}
 .p-noimg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#69747a;font-size:13px;font-weight:600}
 .p-badge{position:absolute;left:10px;top:10px;background:var(--amber);color:var(--ink);font-size:12px;font-weight:800;padding:5px 9px;border-radius:6px;letter-spacing:.1px}
