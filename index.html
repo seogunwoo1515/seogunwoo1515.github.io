@@ -874,6 +874,7 @@ body.admin .admin-ctl{display:flex}
       <div class="chan">
         <a id="linkStore" href="https://smartstore.naver.com/tjrjsdn010" target="_blank" rel="noopener">네이버 스마트스토어 <span class="arrow">→</span></a>
         <a id="linkBlog" href="https://blog.naver.com/miniexcavatorstore" target="_blank" rel="noopener">네이버 블로그 <span class="arrow">→</span></a>
+        <a id="linkYoutube" href="https://youtube.com/channel/UCnpV6HVNQ1Szg77Z1b2u-VQ" target="_blank" rel="noopener">유튜브 채널 <span class="arrow">→</span></a>
         <a id="linkMap" href="https://map.naver.com/p/search/%EB%AF%B8%EB%8B%88%EA%B5%B4%EC%B0%A9%EA%B8%B0%EB%B0%B1%ED%99%94%EC%A0%90" target="_blank" rel="noopener">네이버 지도에서 위치 보기 <span class="arrow">→</span></a>
       </div>
       <div class="contact-info">
@@ -936,6 +937,7 @@ var DEFAULT_PROFILE = {
   hours:"연중무휴 · 08:00 - 17:00",
   storeUrl:"https://smartstore.naver.com/tjrjsdn010",
   blogUrl:"https://blog.naver.com/miniexcavatorstore",
+  youtubeUrl:"https://youtube.com/channel/UCnpV6HVNQ1Szg77Z1b2u-VQ",
   mapUrl:"https://map.naver.com/p/search/%EB%AF%B8%EB%8B%88%EA%B5%B4%EC%B0%A9%EA%B8%B0%EB%B0%B1%ED%99%94%EC%A0%90",
   designNote:"특허청 디자인등록 제30-1297864호 — 굴삭기용 밸런스 웨이트 (2025-03-05 등록)",
   areas:"홍성, 내포, 예산, 천안, 아산, 당진, 서산, 보령, 공주, 논산",
@@ -1190,6 +1192,7 @@ function renderProfile(){
 
   $('#linkStore').setAttribute('href', p.storeUrl || '#');
   $('#linkBlog').setAttribute('href', p.blogUrl || '#');
+  if ($('#linkYoutube')) $('#linkYoutube').setAttribute('href', p.youtubeUrl || '#');
   $('#linkMap').setAttribute('href', p.mapUrl || '#');
 
   var tel = telHref();
